@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lucas Nascimento · Video Editor & 2D Animator</title>
+<meta name="description" content="Lucas Nascimento: video editor and 2D animator for story-driven YouTube channels.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800;900&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d0b0b;--bg2:#161212;--ink:#f4efec;--mute:#b3a9a4;--red:#ff2b1c;--line:#2c2523}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,5vw,52px);font-weight:900}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:rgba(13,11,11,.86);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
+nav b{font-family:Archivo;font-weight:900;font-size:18px;margin-right:auto}
+nav a{text-decoration:none;color:var(--mute);font-weight:500}
+nav a:hover,nav a:focus-visible{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:999px;text-decoration:none;font-weight:700;border:2px solid var(--red)}
+.btn.solid{background:var(--red);color:#fff}
+.btn:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+nav .btn{color:#fff;padding:6px 16px;min-height:40px}
+
+/* hero */
+.hero{background:#ef1c0f;color:#120605;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:end;gap:clamp(16px,4vw,56px);padding:clamp(40px,7vw,96px) max(5vw,16px) 0}
+.hero .txt{padding-bottom:clamp(40px,7vw,96px)}
+.kick{font-weight:700;font-size:15px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 18px}
+.hero h1{font-size:clamp(40px,5.4vw,80px);font-weight:900;letter-spacing:-.02em}
+.hero p.lead{font-size:clamp(17px,1.6vw,20px);max-width:52ch;margin:22px 0 30px;color:#2a0b07}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero .btn{border-color:#120605;color:#120605}
+.hero .btn.solid{background:#120605;color:#fff}
+.hero .btn:focus-visible{outline-color:#120605}
+.hero .pic{align-self:end}
+.hero .pic img{width:100%;max-width:540px;margin-left:auto;aspect-ratio:1;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%),linear-gradient(180deg,transparent,#000 22%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 22%),linear-gradient(180deg,transparent,#000 22%);mask-composite:intersect}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:1px;background:var(--line);border-block:1px solid var(--line)}
+.stats div{background:var(--bg);padding:24px max(2vw,16px)}
+.stats b{display:block;font-family:Archivo;font-size:clamp(30px,4vw,44px);font-weight:900;color:var(--red);line-height:1}
+.stats span{color:var(--mute);font-size:15px}
+
+/* work */
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.head p{color:var(--mute);max-width:52ch;margin:0}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:20px}
+.card{display:block;text-decoration:none}
+.thumb{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000}
+.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.thumb iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.card:hover .thumb img{transform:scale(1.04)}
+.play{position:absolute;left:14px;bottom:14px;width:52px;height:52px;border-radius:50%;background:var(--red);display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+.play:before{content:"";border-left:16px solid #fff;border-block:10px solid transparent;margin-left:4px}
+.card h3{font-size:clamp(19px,2vw,24px);font-weight:800;margin:14px 0 4px}
+.grid .card h3{font-size:18px}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--red);margin-top:6px}
+.note{color:var(--mute);margin:-6px 0 20px;max-width:62ch}.note a{color:var(--ink)}
+.three{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.sub{font-family:Archivo;font-size:22px;font-weight:800;margin:clamp(40px,5vw,64px) 0 18px}
+
+/* clients */
+.alt{background:var(--bg2)}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:24px;margin-top:32px}
+blockquote{margin:0;padding:28px;border:1px solid var(--line);border-radius:16px;background:var(--bg)}
+blockquote p{font-size:clamp(17px,1.7vw,20px);margin:0 0 20px}
+blockquote footer{display:flex;align-items:center;gap:12px;font-weight:700}
+blockquote img{width:44px;height:44px;border-radius:50%}
+blockquote small{display:block;color:var(--mute);font-weight:500;font-size:14px}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:28px;margin-top:32px}
+.svc h3{font-size:22px;font-weight:800;margin-bottom:8px}
+.svc h3:before{content:"";display:block;width:28px;height:4px;background:var(--red);margin-bottom:14px}
+.svc p{margin:0;color:var(--mute)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
+.tools span{padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-size:15px}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,5vw,72px);align-items:center}
+.about img{border-radius:20px;width:100%;aspect-ratio:1;object-fit:cover;image-rendering:auto}
+.about p{font-size:17px;max-width:62ch}
+.ig{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+
+/* contact */
+.contact{background:var(--red);color:#fff}
+.contact h2{font-size:clamp(40px,7vw,88px)}
+.contact p{font-size:19px;max-width:50ch}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:32px}
+.links a{display:block;padding:18px 20px;border-radius:14px;background:rgba(0,0,0,.22);text-decoration:none;font-weight:700;font-size:18px}
+.links a span{display:block;font-weight:500;font-size:14px;opacity:.85;overflow-wrap:anywhere}
+.links a:hover{background:rgba(0,0,0,.36)}
+footer.f{padding:24px max(5vw,16px);color:var(--mute);font-size:14px;text-align:center}
+
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .txt{padding-bottom:0}.hero .pic img{max-width:420px;margin:0 auto}.feat{grid-template-columns:minmax(0,1fr)}.about{grid-template-columns:minmax(0,1fr)}.about img{max-width:320px}nav a:not(.btn){display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.thumb img{transition:none}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap"><b>Lucas Nascimento</b><a href="#work">Work</a><a href="#clients">Clients</a><a href="#services">Services</a><a href="#about">About</a><a class="btn solid" href="#contact">Let's talk</a></div></nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="txt">
+      <p class="kick">Lucas Nascimento · Brazil</p>
+      <h1>Video editing &amp; 2D animation for YouTube.</h1>
+      <p class="lead">Long-form editing, hand-made 2D animation and motion design for documentary, history, explainer and comedy channels. Every DarVinci video was edited and animated by me: over 1 million views.</p>
+      <div class="cta"><a class="btn solid" href="#work">Watch my work</a><a class="btn" href="#contact">Hire me</a></div>
+    </div>
+    <div class="pic"><img src="img/lucas.jpg" alt="Lucas Nascimento in red light, wearing dark sunglasses"></div>
+  </div>
+</header>
+
+<section class="stats">
+  <div><b>5+ yrs</b><span>editing and animating</span></div>
+  <div><b>305K</b><span>subs, Across The Globe (client)</span></div>
+  <div><b>104K</b><span>subs, Interesting Flow (client)</span></div>
+  <div><b>1M+</b><span>views on DarVinci, every video by me</span></div>
+</section>
+
+<section class="band" id="work"><div class="wrap">
+  <div class="head"><h2>Selected work</h2><p>Long-form YouTube for real channels, plus my own animation. Click any video to watch.</p></div>
+  <h3 class="sub" style="margin-top:0">DarVinci: top 3 videos</h3>
+  <p class="note">I edited and animated every video on <a href="https://www.youtube.com/@DarVinci_1" target="_blank" rel="noopener">DarVinci</a>, a 2D comedy explainer channel. These are its most watched.</p>
+  <div class="grid three" id="dv"></div>
+  <h3 class="sub">Talking heads</h3>
+  <div class="feat" id="talk"></div>
+  <h3 class="sub">Maps &amp; documentary</h3>
+  <div class="feat" id="maps"></div>
+  <h3 class="sub">Animation &amp; motion design</h3>
+  <div class="grid" id="anim"></div>
+</div></section>
+
+<section class="band alt" id="clients"><div class="wrap">
+  <h2>What clients say</h2>
+  <div class="quotes">
+    <blockquote><p>“Really good work! Very creative and makes a "movie". We were a bit behind schedule but communication was good and transparent enough for us to work through the obstacles. Great job and would recommend working with Lucas if you want to make a movie out of any video topic.”</p>
+      <footer><img src="img/client1.jpg" alt=""><div><a href="https://www.youtube.com/channel/UC7nxrwA8qPfe7udQPhxvYkw">Across The Globe</a><small>305K subscribers</small></div></footer></blockquote>
+    <blockquote><p>“An awesome video editor who knows how to go viral and has worked on multiple of my channels including faceless and personal brand.”</p>
+      <footer><img src="img/client2.jpg" alt=""><div><a href="https://www.youtube.com/@InterestingFlow">Interesting Flow</a><small>104K subscribers</small></div></footer></blockquote>
+  </div>
+</div></section>
+
+<section class="band" id="services"><div class="wrap">
+  <h2>What I do</h2>
+  <div class="svc">
+    <div><h3>Long-form editing</h3><p>From raw footage or voiceover to a finished 10–30 min video: story structure, hooks, pacing and retention.</p></div>
+    <div><h3>2D animation</h3><p>Characters and scenes animated from scratch, for comedy explainers, story moments and animated Shorts.</p></div>
+    <div><h3>Motion graphics</h3><p>Maps, data, kinetic text and archival-style graphics that make documentaries and explainers easy to follow.</p></div>
+    <div><h3>Sound design</h3><p>Music and SFX chosen to make a moment land: tension, comedic timing, and silence when it hits harder.</p></div>
+  </div>
+  <div class="tools"><span>Adobe Premiere Pro</span><span>Adobe After Effects</span><span>CapCut</span><span>Multicam editing</span><span>Faceless &amp; personal-brand channels</span></div>
+</div></section>
+
+<section class="band alt" id="about"><div class="wrap">
+  <div>
+    <h2>About me</h2>
+    <p>I'm Lucas, a video editor and motion designer from Brazil. I specialize in story-driven YouTube content, with a strong focus on pacing, visual storytelling and audience retention. I enjoy bringing ideas to life through editing, animation and sound design, always aiming to create videos that keep people engaged from start to finish.</p>
+    <p>I'm also a tattoo artist, so drawing is part of my everyday life, and it shows in the animation.</p>
+    <div class="ig"><a class="btn" href="https://www.instagram.com/lilkinhas2/">Animations on Instagram</a><a class="btn" href="https://www.instagram.com/lil.kinhas/">Tattoo work</a></div>
+  </div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <h2>Let's make your next video.</h2>
+  <p>Tell me about your channel and the video you have in mind.</p>
+  <div class="links">
+    <a href="mailto:lil.kinhastattoo@gmail.com">Email<span>lil.kinhastattoo@gmail.com</span></a>
+    <a href="http://discordapp.com/users/276221215532646401">Discord<span>Message me on Discord</span></a>
+    <a href="https://wa.me/5561996927263">WhatsApp<span>+55 61 99692-7263</span></a>
+    <a href="https://ytjobs.co/talent/profile/497339">YT Jobs<span>My verified profile</span></a>
+  </div>
+</div></section>
+
+<footer class="f">© 2026 Lucas Nascimento · Video editing &amp; 2D animation for YouTube</footer>
+
+<script>
+{
+const V={
+  dv:[
+    ['EgQvOpEHGrw','Why your life SUCKS as a US Marine','DarVinci · 2D comedy explainer','560K views'],
+    ['UASFqo1JmGs','Why your life SUCKS as a US Navy Sailor','DarVinci · 2D comedy explainer','195K views'],
+    ['3ZfQjZmsHSE','Why your life SUCKS as a TOPGUN Fighter Pilot','DarVinci · 2D comedy explainer','101K views']
+  ],
+  maps:[
+    ['UySLnM7ugQE','The Deadliest Military Battle in Every US State','Across The Globe · documentary','Maps, visuals & sound design'],
+    ['dpbeHw25HBs','The Longest Hidden Tunnel in Every South Central State','Every State · map documentary','8.1K views'],
+    ['IuTQOplfHUg','The Texas Panhandle Is Hiding Something Nobody Talks About','Every State · map documentary','Animated maps'],
+    ['tuYnqamLMqI','Why California Has So Much Land Nobody Lives On','Every State · map documentary','Animated maps']
+  ],
+  talk:[
+    ['XuN58bKl5xk','This Is Boring, But It Made My Faceless Channel $10,000 FAST','Tony Lysandrides · personal brand','Editing, motion & SFX'],
+    ['5gANwjlQJmI','$0 → $10,241/mo With YouTube + Claude Code','Tony Lysandrides · personal brand','Talking-head edit']
+  ],
+  anim:[
+    ['dYrZwKznvyQ','2D animation hand-made','Personal project','Frame-by-frame'],
+    ['5JMVYCiv6Aw','Motion graphics showcase 2023','Demo reel','Motion design']
+  ]
+};
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const card=([id,t,who,tag])=>`<a class="card" data-id="${id}" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener"><div class="thumb"><img loading="lazy" src="img/${id}.jpg" alt="${esc(t)}"><span class="play" aria-hidden="true"></span></div><h3>${esc(t)}</h3><p>${esc(who)}</p>${tag?`<span class="tag">${esc(tag)}</span>`:''}</a>`;
+for(const k in V)document.getElementById(k).innerHTML=V[k].map(card).join('');
+// When hosted on a normal site, play inline; inside sandboxed previews, open YouTube instead.
+const inline=location.protocol.startsWith('http');
+if(inline)document.addEventListener('click',e=>{
+  const a=e.target.closest('.card');if(!a)return;
+  e.preventDefault();const th=a.querySelector('.thumb');if(th.querySelector('iframe'))return;
+  const f=document.createElement('iframe');
+  f.src=`https://www.youtube-nocookie.com/embed/${a.dataset.id}?autoplay=1&rel=0`;
+  f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title=a.querySelector('h3').textContent;
+  th.appendChild(f);
+});
+}
+</script>
+</body>
+</html>
