@@ -96,14 +96,12 @@ blockquote small{display:block;color:var(--mute);font-weight:500;font-size:14px}
 .contact h2{font-size:clamp(40px,7vw,88px)}
 .contact p{font-size:19px;max-width:50ch}
 .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:32px}
-.links a{display:block;padding:18px 20px;border-radius:14px;background:rgba(0,0,0,.22);text-decoration:none;font-weight:700;font-size:18px}
-.links a span{display:block;font-weight:500;font-size:14px;opacity:.85;overflow-wrap:anywhere}
-.links a:hover{background:rgba(0,0,0,.36)}
-.links .dc{padding:18px 20px;border-radius:14px;background:rgba(0,0,0,.22);font-weight:700;font-size:18px}
-.links .dc>span{display:block;font-weight:500;font-size:14px;opacity:.9}
-.dcb{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.dcb button,.dcb a{font:700 14px Inter,sans-serif;color:#fff;background:#120605;border:0;border-radius:999px;padding:8px 14px;cursor:pointer;text-decoration:none;min-height:36px;display:inline-flex;align-items:center}
-.dcb a{background:transparent;border:2px solid #fff;padding:6px 12px}
+.links a,.links .card-btn{display:block;width:100%;text-align:left;color:#fff;border:0;cursor:pointer;font-family:inherit;line-height:1.6;padding:18px 20px;border-radius:14px;background:rgba(0,0,0,.22);text-decoration:none;font-weight:700;font-size:18px}
+.links a span,.links .card-btn span{display:block;font-weight:500;font-size:14px;opacity:.85;overflow-wrap:anywhere}
+.links a,.links .card-btn{position:relative;padding-right:44px}
+.links a:after,.links .card-btn:after{content:"↗";position:absolute;right:18px;top:16px;font-size:20px;opacity:.8}
+.links .card-btn:after{content:"⧉"}
+.links a:hover,.links .card-btn:hover{background:rgba(0,0,0,.36)}
 .cta.big{margin-top:28px}
 .contact .btn{font-size:18px;min-height:54px;padding:12px 26px}
 .btn.wa{background:#120605;color:#fff;border-color:#120605}
@@ -189,7 +187,7 @@ footer.f{padding:24px max(5vw,16px);color:var(--mute);font-size:14px;text-align:
   <div class="links">
     <a href="https://wa.me/5561996493595?text=Hi%20Lucas!%20I%20saw%20your%20portfolio%20and%20I%27d%20like%20to%20talk%20about%20a%20video%20for%20my%20channel." target="_blank" rel="noopener">WhatsApp<span>+55 61 99649-3595</span></a>
     <a href="mailto:lil.kinhastattoo@gmail.com?subject=Video%20editing%20project&body=Hi%20Lucas!%0A%0AChannel%20link%3A%20%0AType%20of%20video%3A%20%0ALength%20%2F%20videos%20per%20month%3A%20%0ADeadline%3A%20%0ABudget%3A%20">Email<span>lil.kinhastattoo@gmail.com</span></a>
-    <div class="dc">Discord<span>Username: <b>lilkinhas</b></span><div class="dcb"><button type="button" id="copydc">Copy username</button><a href="https://discord.com/users/276221215532646401" target="_blank" rel="noopener">Open profile &amp; add me</a></div></div>
+    <button type="button" class="card-btn" id="copydc">Discord<span id="dcsub">lilkinhas · click to copy</span></button>
     <a href="https://ytjobs.co/talent/profile/497339" target="_blank" rel="noopener">YT Jobs<span>Hire me through YT Jobs</span></a>
   </div>
 </div></section>
@@ -222,8 +220,8 @@ const V={
 };
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const card=([id,t,who,tag])=>`<a class="card" data-id="${id}" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener"><div class="thumb"><img loading="lazy" src="img/${id}.jpg" alt="${esc(t)}"><span class="play" aria-hidden="true"></span></div><h3>${esc(t)}</h3><p>${esc(who)}</p>${tag?`<span class="tag">${esc(tag)}</span>`:''}</a>`;
-const cb=document.getElementById('copydc');
-cb.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('lilkinhas');cb.textContent='Copied!'}catch(e){cb.textContent='lilkinhas'}setTimeout(()=>cb.textContent='Copy username',2000)});
+const cb=document.getElementById('copydc'),sub=document.getElementById('dcsub');
+cb.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('lilkinhas');sub.textContent='Copied! Paste it in Discord → Add Friend'}catch(e){sub.textContent='Username: lilkinhas'}setTimeout(()=>sub.textContent='lilkinhas · click to copy',3000)});
 for(const k in V)document.getElementById(k).innerHTML=V[k].map(card).join('');
 // When hosted on a normal site, play inline; inside sandboxed previews, open YouTube instead.
 const inline=location.protocol.startsWith('http');
