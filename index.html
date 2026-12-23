@@ -45,6 +45,11 @@ nav a.hire:after{content:" →";color:var(--acc)}
 .hero video,.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:46% 30%}
 .hero video{visibility:hidden;object-fit:contain;object-position:center}
 .cover{transition:opacity .5s;will-change:transform}
+/* light parallax tied to the scroll by the browser itself: no JS, so it never lags a frame behind */
+@supports(animation-timeline:scroll()){
+  @keyframes par{to{transform:translate3d(0,20svh,0)}}
+  .cover{animation:par linear both;animation-timeline:scroll(root);animation-range:0 100svh}
+}
 .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(11,11,12,.96),rgba(11,11,12,.7) 24%,rgba(11,11,12,.08) 56%,rgba(11,11,12,.45));transition:opacity .5s}
 .copy{position:absolute;inset:auto 0 0;padding-bottom:clamp(28px,5vh,56px);transition:opacity .4s,visibility 0s}
 .copy .wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:clamp(24px,5vw,80px)}
@@ -182,8 +187,8 @@ footer.f .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wra
 <header class="hero" id="intro">
   <img class="cover" id="cover" src="media/cover.jpg" alt="Lucas talking to camera in a room lit by a warm lamp" fetchpriority="high">
   <video id="introv" playsinline preload="metadata" aria-label="Lucas introducing himself">
-    <source src="media/intro-clean-720.mp4" type="video/mp4" media="(max-width:700px)">
-    <source src="media/intro-clean.mp4" type="video/mp4">
+    <source src="media/intro-captions-720.mp4" type="video/mp4" media="(max-width:700px)">
+    <source src="media/intro-captions.mp4" type="video/mp4">
   </video>
   <div class="shade"></div>
   <div class="copy"><div class="wrap">
@@ -311,9 +316,6 @@ new IntersectionObserver(([e])=>{if(on()&&!document.fullscreenElement&&e.interse
 // Full screen keeps our own controls; iPhone only allows the native video player.
 $('fs').addEventListener('click',()=>{if(document.fullscreenElement)document.exitFullscreen();else if(hero.requestFullscreen)hero.requestFullscreen().catch(()=>{});else if(iv.webkitEnterFullscreen)iv.webkitEnterFullscreen()});
 document.addEventListener('fullscreenchange',()=>{$('fs').textContent=document.fullscreenElement?'Exit full screen':'Full screen'});
-// Light parallax: the cover scrolls a little slower than the page, the text a little less so.
-const par=()=>{const y=Math.max(0,Math.min(scrollY,hero.offsetHeight));$('cover').style.transform=`translate3d(0,${y*.22}px,0)`;document.querySelector('.copy').style.transform=`translate3d(0,${y*.08}px,0)`};
-addEventListener('scroll',()=>requestAnimationFrame(par),{passive:true});par();
 const bar=()=>nav.classList.toggle('solid',document.querySelector('.copy').getBoundingClientRect().top<64);
 addEventListener('scroll',bar,{passive:true});addEventListener('resize',bar);bar();
 
