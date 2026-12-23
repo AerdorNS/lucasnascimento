@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lucas Nascimento · Video Editor & 2D Animator</title>
+<title>Lucas Nascimento · Video Editor & Motion Designer</title>
 <meta name="description" content="Lucas Nascimento: video editor and 2D animator for story-driven YouTube channels.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800;900&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0d0b0b;--bg2:#161212;--ink:#f4efec;--mute:#b3a9a4;--red:#ff2b1c;--line:#2c2523}
+:root{color-scheme:dark;--bg:#0c0d12;--bg2:#13141b;--ink:#f3ede6;--mute:#aaa39b;--acc:#ec9551;--acc-deep:#874629;--teal:#2d515a;--teal-ink:#7fb0b8;--line:#25262e;--on-acc:#1c1008}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -18,34 +18,42 @@ h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0}
 h2{font-size:clamp(32px,5vw,52px);font-weight:900}
 .band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-nav{position:sticky;top:0;z-index:5;background:rgba(13,11,11,.86);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:5;background:rgba(12,13,18,.86);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
-nav b{font-family:Archivo;font-weight:900;font-size:18px;margin-right:auto}
+nav b{font-family:Archivo;font-weight:900;font-size:18px;margin-right:auto;display:flex;align-items:center;gap:10px}
+nav b:before,.kick .dot{content:"";width:9px;height:9px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px var(--acc);flex:none}
 nav a{text-decoration:none;color:var(--mute);font-weight:500}
 nav a:hover,nav a:focus-visible{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:999px;text-decoration:none;font-weight:700;border:2px solid var(--red)}
-.btn.solid{background:var(--red);color:#fff}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:999px;text-decoration:none;font-weight:700;border:2px solid var(--acc);color:var(--ink)}
+.btn.solid{background:var(--acc);color:var(--on-acc)}
+.btn:hover{filter:brightness(1.08)}
 .btn:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
-nav .btn{color:#fff;padding:6px 16px;min-height:40px}
+nav .btn{padding:6px 16px;min-height:40px}
 
-/* hero */
-.hero{background:#ef1c0f;color:#120605;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:end;gap:clamp(16px,4vw,56px);padding:clamp(40px,7vw,96px) max(5vw,16px) 0}
-.hero .txt{padding-bottom:clamp(40px,7vw,96px)}
-.kick{font-weight:700;font-size:15px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 18px}
-.hero h1{font-size:clamp(40px,5.4vw,80px);font-weight:900;letter-spacing:-.02em}
-.hero p.lead{font-size:clamp(17px,1.6vw,20px);max-width:52ch;margin:22px 0 30px;color:#2a0b07}
+/* hero: who I am + intro video */
+.hero{position:relative;overflow:hidden;background:
+  radial-gradient(55% 70% at 8% -5%,rgba(236,149,81,.26),transparent 62%),
+  radial-gradient(45% 60% at 100% 35%,rgba(45,81,90,.38),transparent 70%),
+  var(--bg);border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:center;gap:clamp(28px,4vw,64px);padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.kick{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 18px;color:var(--acc)}
+.hero h1{font-size:clamp(36px,4vw,60px);font-weight:900;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero p.lead{font-size:clamp(17px,1.5vw,19px);max-width:46ch;margin:22px 0 30px;color:var(--mute)}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
-.hero .btn{border-color:#120605;color:#120605}
-.hero .btn.solid{background:#120605;color:#fff}
-.hero .btn:focus-visible{outline-color:#120605}
-.hero .pic{align-self:end}
-.hero .pic img{width:100%;max-width:540px;margin-left:auto;aspect-ratio:1;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 84%,transparent),linear-gradient(180deg,transparent,#000 22%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 22%,#000 84%,transparent),linear-gradient(180deg,transparent,#000 22%);mask-composite:intersect}
+.reel .thumb{border-radius:18px;border:1px solid rgba(236,149,81,.28);box-shadow:0 40px 90px -30px rgba(236,149,81,.45),0 0 0 6px rgba(255,255,255,.02)}
+.reel .play{left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%);width:84px;height:84px}
+.reel .play:before{border-left-width:24px;border-block-width:15px;margin-left:6px}
+.reel .card:hover .play{transform:translate(-50%,-50%) scale(1.07)}
+.reel .len{position:absolute;right:14px;bottom:14px;background:rgba(12,13,18,.8);color:var(--ink);font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px}
+.reel figcaption{margin-top:14px;color:var(--mute);font-size:15px;display:flex;gap:8px;align-items:center}
+.reel figcaption b{color:var(--ink)}
+.reel figure{margin:0}
 
 /* stats */
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:1px;background:var(--line);border-block:1px solid var(--line)}
 .stats div{background:var(--bg);padding:24px max(2vw,16px)}
-.stats b{display:block;font-family:Archivo;font-size:clamp(30px,4vw,44px);font-weight:900;color:var(--red);line-height:1}
+.stats b{display:block;font-family:Archivo;font-size:clamp(30px,4vw,44px);font-weight:900;color:var(--acc);line-height:1}
 .stats span{color:var(--mute);font-size:15px}
 
 /* work */
@@ -58,12 +66,12 @@ nav .btn{color:#fff;padding:6px 16px;min-height:40px}
 .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
 .thumb iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .card:hover .thumb img{transform:scale(1.04)}
-.play{position:absolute;left:14px;bottom:14px;width:52px;height:52px;border-radius:50%;background:var(--red);display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.5)}
-.play:before{content:"";border-left:16px solid #fff;border-block:10px solid transparent;margin-left:4px}
+.play{position:absolute;left:14px;bottom:14px;width:52px;height:52px;border-radius:50%;background:var(--acc);display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.5);transition:transform .25s}
+.play:before{content:"";border-left:16px solid var(--on-acc);border-block:10px solid transparent;margin-left:4px}
 .card h3{font-size:clamp(19px,2vw,24px);font-weight:800;margin:14px 0 4px}
 .grid .card h3{font-size:18px}
 .card p{margin:0;color:var(--mute);font-size:15px}
-.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--red);margin-top:6px}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--acc);margin-top:6px}
 .note{color:var(--mute);margin:-6px 0 20px;max-width:62ch}.note a{color:var(--ink)}
 .three{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
 .sub{font-family:Archivo;font-size:22px;font-weight:800;margin:clamp(40px,5vw,64px) 0 18px}
@@ -80,7 +88,7 @@ blockquote small{display:block;color:var(--mute);font-weight:500;font-size:14px}
 /* services */
 .svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:28px;margin-top:32px}
 .svc h3{font-size:22px;font-weight:800;margin-bottom:8px}
-.svc h3:before{content:"";display:block;width:28px;height:4px;background:var(--red);margin-bottom:14px}
+.svc h3:before{content:"";display:block;width:28px;height:4px;background:var(--acc);margin-bottom:14px}
 .svc p{margin:0;color:var(--mute)}
 .tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
 .tools span{padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-size:15px}
@@ -92,7 +100,7 @@ blockquote small{display:block;color:var(--mute);font-weight:500;font-size:14px}
 .ig{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
 
 /* contact */
-.contact{background:#a3120a;color:#fff}
+.contact{background:radial-gradient(70% 90% at 0% 0%,#a5582f,transparent 70%),radial-gradient(60% 80% at 100% 100%,#24464e,transparent 70%),#5e2f17;color:#fff}
 .contact h2{font-size:clamp(40px,7vw,88px)}
 .contact p{font-size:19px;max-width:50ch}
 .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:32px}
@@ -104,29 +112,35 @@ blockquote small{display:block;color:var(--mute);font-weight:500;font-size:14px}
 .links a:hover,.links .card-btn:hover{background:rgba(0,0,0,.36)}
 .cta.big{margin-top:28px}
 .contact .btn{font-size:18px;min-height:54px;padding:12px 26px}
-.btn.wa{background:#120605;color:#fff;border-color:#120605}
+.btn.wa{background:var(--bg);color:#fff;border-color:var(--bg)}
 .btn.ghost{border-color:#fff;color:#fff}
 .float{position:fixed;right:16px;bottom:16px;z-index:9;background:#25d366;color:#05210f;font-weight:800;text-decoration:none;padding:14px 20px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
 .float:focus-visible{outline:3px solid #fff;outline-offset:3px}
 footer.f{padding:24px max(5vw,16px);color:var(--mute);font-size:14px;text-align:center}
 
-@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .txt{padding-bottom:0}.hero .pic img{max-width:420px;margin:0 auto}.feat{grid-template-columns:minmax(0,1fr)}.about{grid-template-columns:minmax(0,1fr)}.about img{max-width:320px}nav a:not(.btn){display:none}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.reel .play{width:68px;height:68px}}
+@media(max-width:760px){.feat{grid-template-columns:minmax(0,1fr)}.about{grid-template-columns:minmax(0,1fr)}.about img{max-width:320px}nav a:not(.btn){display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.thumb img{transition:none}}
 </style>
 </head>
 <body>
 
-<nav><div class="wrap"><b>Lucas Nascimento</b><a href="#work">Work</a><a href="#clients">Clients</a><a href="#services">Services</a><a href="#about">About</a><a class="btn solid" href="#contact">Let's talk</a></div></nav>
+<nav><div class="wrap"><b>Lucas Nascimento</b><a href="#intro">Intro</a><a href="#work">Work</a><a href="#clients">Clients</a><a href="#services">Services</a><a href="#about">About</a><a class="btn solid" href="#contact">Let's talk</a></div></nav>
 
-<header class="hero">
+<header class="hero" id="intro">
   <div class="wrap">
     <div class="txt">
-      <p class="kick">Lucas Nascimento · Brazil</p>
-      <h1>Video editing &amp; 2D animation for YouTube.</h1>
-      <p class="lead">Long-form editing, hand-made 2D animation and motion design for documentary, history, explainer and comedy channels. Every DarVinci video was edited and animated by me: over 1 million views.</p>
+      <p class="kick"><span class="dot"></span>Hey, I'm Lucas · Brazil</p>
+      <h1>Video editor &amp; motion designer. <em>I edit by the story.</em></h1>
+      <p class="lead">Long-form editing, hand-made 2D animation and sound design for documentary, history, explainer and comedy channels. Press play for a 30-second hello, then scroll down for the work.</p>
       <div class="cta"><a class="btn solid" href="#work">Watch my work</a><a class="btn" href="#contact">Hire me</a></div>
     </div>
-    <div class="pic"><img src="img/lucas.jpg" alt="Lucas Nascimento in red light, wearing dark sunglasses"></div>
+    <div class="reel">
+      <figure>
+        <a class="card" data-id="nzlLXAW_FoQ" href="https://www.youtube.com/watch?v=nzlLXAW_FoQ" target="_blank" rel="noopener" aria-label="Play: Meet Lucas, 30-second intro"><div class="thumb"><img src="img/nzlLXAW_FoQ.jpg" alt="Lucas talking to camera in a room lit by a warm lamp"><span class="play" aria-hidden="true"></span><span class="len">0:32</span></div></a>
+        <figcaption><b>Meet Lucas</b> · who I am and how I work</figcaption>
+      </figure>
+    </div>
   </div>
 </header>
 
@@ -230,7 +244,7 @@ if(inline)document.addEventListener('click',e=>{
   e.preventDefault();const th=a.querySelector('.thumb');if(th.querySelector('iframe'))return;
   const f=document.createElement('iframe');
   f.src=`https://www.youtube-nocookie.com/embed/${a.dataset.id}?autoplay=1&rel=0`;
-  f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title=a.querySelector('h3').textContent;
+  f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title=(a.querySelector('h3')||a.querySelector('img')).textContent||a.querySelector('img').alt;
   th.appendChild(f);
 });
 }
