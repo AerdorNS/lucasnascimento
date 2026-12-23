@@ -39,11 +39,14 @@ nav a.hire:after{content:" →";color:var(--acc)}
 .btn.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .btn.solid:hover{background:#fff}
 
-/* hero: full-screen background video. Play hides the text and starts it with sound */
-.hero{position:relative;height:100vh;height:100svh;min-height:560px;margin-top:-61px;overflow:hidden;background:#000}
-.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:46% 30%}
-.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(11,11,12,.96),rgba(11,11,12,.72) 28%,rgba(11,11,12,.12) 62%,rgba(11,11,12,.5));transition:opacity .5s}
-.copy{position:absolute;inset:auto 0 0;padding-bottom:clamp(28px,5vh,56px);transition:opacity .4s,transform .5s,visibility 0s}
+/* hero: 16:9 like the video, so nothing is cropped. Play swaps the cover for the video, with sound */
+.hero{position:relative;height:56.25vw;min-height:560px;margin-top:-61px;overflow:hidden;background:var(--bg)}
+.hero.playing{background:#000}
+.hero video,.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:46% 30%}
+.hero video{visibility:hidden;object-fit:contain;object-position:center}
+.cover{transition:opacity .5s;will-change:transform}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(11,11,12,.96),rgba(11,11,12,.7) 24%,rgba(11,11,12,.08) 56%,rgba(11,11,12,.45));transition:opacity .5s}
+.copy{position:absolute;inset:auto 0 0;padding-bottom:clamp(28px,5vh,56px);transition:opacity .4s,visibility 0s}
 .copy .wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:clamp(24px,5vw,80px)}
 .hero h1{font-size:clamp(31px,3.5vw,52px);max-width:24ch;text-wrap:balance;margin-bottom:14px}
 .copy .lead{color:#c9c6c2;margin:0 0 24px;max-width:50ch}
@@ -59,8 +62,10 @@ nav a.hire:after{content:" →";color:var(--acc)}
 .ctl button{background:none;border:0;color:#fff;font:500 14px Inter,sans-serif;cursor:pointer;padding:10px 0}
 .ctl button:hover{color:var(--acc)}
 .ctl input{flex:1;height:20px;accent-color:var(--acc);cursor:pointer}
-.playing .shade{opacity:0}
-.playing .copy{opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .4s,transform .5s,visibility 0s .4s}
+.playing video{visibility:visible}
+.playing .shade,.playing .cover{opacity:0;pointer-events:none}
+.hero:fullscreen{height:100%;margin:0}
+.playing .copy{opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
 .playing.ui .ctl,.playing .ctl:has(:focus-visible){opacity:1;visibility:visible;transition:opacity .3s}
 .playing:not(.ui){cursor:none}
 
@@ -151,18 +156,23 @@ footer.f .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wra
   nav a:not(.hire){display:none}
   .copy .wrap{flex-direction:column-reverse;align-items:flex-start;gap:22px}
   .playbtn{text-align:left}.pi{width:60px;height:60px}
-  .ctl{gap:14px}
+  .ctl{gap:12px}.ctl button{font-size:13px;white-space:nowrap}
   .grid.two{grid-template-columns:minmax(0,1fr)}
   .stats,.svc,.clist{grid-template-columns:minmax(0,1fr)}
   .stats > :nth-child(n),.svc > :nth-child(n),.clist > :nth-child(n){padding-left:0;border-left:0;border-bottom:1px solid var(--line);padding-bottom:20px}
 }
 /* upright screens: show the whole frame while it plays instead of cropping it */
-@media(max-aspect-ratio:1/1){
-  .hero video{height:66%;object-position:47% 50%}
-  .shade{background:linear-gradient(to top,var(--bg) 34%,rgba(11,11,12,.55) 46%,rgba(11,11,12,.05) 68%,rgba(11,11,12,.45))}
-  .hero.playing video{height:100%;object-fit:contain;object-position:center}
+/* wider than 16:9 (ultrawide too): whole frame, sides fading into the background */
+@media(min-aspect-ratio:16/9){
+  .hero{height:100vh;height:100svh}
+  .cover{left:50%;width:auto;max-width:none;aspect-ratio:16/9;margin-left:calc(max(100svh,560px)*-8/9);-webkit-mask-image:linear-gradient(to right,transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(to right,transparent,#000 16%,#000 84%,transparent)}
 }
-@media(prefers-reduced-motion:reduce){.copy,.shade,nav{transition:none!important}html{scroll-behavior:auto}.thumb img{transition:none}}
+@media(max-aspect-ratio:1/1){
+  .hero{height:calc(100vw + 300px)}
+  .cover{height:100vw;object-position:44% 50%}
+  .shade{background:linear-gradient(to top,var(--bg) 300px,rgba(11,11,12,.4) 390px,rgba(11,11,12,.05) 70%,rgba(11,11,12,.45))}
+}
+@media(prefers-reduced-motion:reduce){.copy,.shade,.cover,nav{transition:none!important}html{scroll-behavior:auto}.thumb img{transition:none}}
 </style>
 </head>
 <body>
@@ -170,7 +180,8 @@ footer.f .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wra
 <nav><div class="wrap"><b>Lucas Nascimento</b><a href="#work">Work</a><a href="#clients">Clients</a><a href="#services">Services</a><a href="#about">About</a><a class="hire" href="#contact">Contact</a></div></nav>
 
 <header class="hero" id="intro">
-  <video id="introv" poster="media/intro-first.jpg" autoplay muted loop playsinline preload="auto" aria-label="Lucas introducing himself">
+  <img class="cover" id="cover" src="media/cover.jpg" alt="Lucas talking to camera in a room lit by a warm lamp" fetchpriority="high">
+  <video id="introv" playsinline preload="metadata" aria-label="Lucas introducing himself">
     <source src="media/intro-clean-720.mp4" type="video/mp4" media="(max-width:700px)">
     <source src="media/intro-clean.mp4" type="video/mp4">
   </video>
@@ -184,7 +195,7 @@ footer.f .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wra
     </div>
     <button class="playbtn" id="play" type="button"><span>Meet Lucas<small>Play with sound · 0:32</small></span><span class="pi" aria-hidden="true"></span></button>
   </div></div>
-  <div class="ctl" id="ctl"><button type="button" id="pp">Pause</button><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Seek"><button type="button" id="mute">Mute</button><button type="button" id="stop">Close</button></div>
+  <div class="ctl" id="ctl"><button type="button" id="pp">Pause</button><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Seek"><button type="button" id="mute">Mute</button><button type="button" id="fs">Full screen</button><button type="button" id="stop">Close</button></div>
 </header>
 
 <div class="wrap"><div class="stats">
@@ -278,15 +289,13 @@ const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&q
 const card=([id,t,who,tag])=>`<a class="card" data-id="${id}" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener"><div class="thumb"><img loading="lazy" src="img/${id}.jpg" alt="${esc(t)}"></div><h4>${esc(t)}</h4><p>${esc(who)}${tag?` · <em>${esc(tag)}</em>`:''}</p></a>`;
 for(const k in V)document.getElementById(k).innerHTML=V[k].map(card).join('');
 
-// Hero video: silent loop behind the text; Play restarts it with sound and hides the text.
+// Hero: still cover behind the text; Play hides both and starts the video with sound.
 const $=id=>document.getElementById(id),hero=$('intro'),iv=$('introv'),nav=document.querySelector('nav');
-const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const on=()=>hero.classList.contains('playing');
-let hide,seen=true;
-const idle=()=>{if(calm||!seen)iv.pause();else iv.play().catch(()=>{})};
+let hide;
 const wake=()=>{hero.classList.add('ui');clearTimeout(hide);hide=setTimeout(()=>{if(!iv.paused)hero.classList.remove('ui')},2200)};
-const start=()=>{hero.classList.add('playing');nav.classList.add('off');iv.loop=false;iv.muted=false;$('mute').textContent='Mute';iv.currentTime=0;scrollTo({top:0});iv.play().catch(stop);wake();$('pp').focus({preventScroll:true})};
-function stop(){if(!on())return;hero.classList.remove('playing','ui');nav.classList.remove('off');iv.muted=true;iv.loop=true;iv.currentTime=0;idle()}
+const start=()=>{hero.classList.add('playing');nav.classList.add('off');iv.muted=false;$('mute').textContent='Mute';iv.currentTime=0;scrollTo({top:0});iv.play().catch(stop);wake();$('pp').focus({preventScroll:true})};
+function stop(){if(!on())return;if(document.fullscreenElement)document.exitFullscreen();hero.classList.remove('playing','ui');nav.classList.remove('off');iv.pause()}
 const toggle=()=>{iv.paused?iv.play():iv.pause();wake()};
 $('play').addEventListener('click',start);
 $('stop').addEventListener('click',()=>{stop();$('play').focus({preventScroll:true})});
@@ -298,10 +307,15 @@ for(const ev of ['play','pause'])iv.addEventListener(ev,()=>$('pp').textContent=
 iv.addEventListener('click',()=>{if(on())toggle()});
 iv.addEventListener('ended',stop);
 hero.addEventListener('pointermove',()=>{if(on())wake()});
-new IntersectionObserver(([e])=>{seen=e.intersectionRatio>.3;if(on()){if(!seen)stop()}else idle()},{threshold:[0,.3,.6]}).observe(hero);
-const bar=()=>nav.classList.toggle('solid',scrollY>hero.offsetHeight-90);
+new IntersectionObserver(([e])=>{if(on()&&!document.fullscreenElement&&e.intersectionRatio<.3)stop()},{threshold:[0,.3,.6]}).observe(hero);
+// Full screen keeps our own controls; iPhone only allows the native video player.
+$('fs').addEventListener('click',()=>{if(document.fullscreenElement)document.exitFullscreen();else if(hero.requestFullscreen)hero.requestFullscreen().catch(()=>{});else if(iv.webkitEnterFullscreen)iv.webkitEnterFullscreen()});
+document.addEventListener('fullscreenchange',()=>{$('fs').textContent=document.fullscreenElement?'Exit full screen':'Full screen'});
+// Light parallax: the cover scrolls a little slower than the page, the text a little less so.
+const par=()=>{const y=Math.max(0,Math.min(scrollY,hero.offsetHeight));$('cover').style.transform=`translate3d(0,${y*.22}px,0)`;document.querySelector('.copy').style.transform=`translate3d(0,${y*.08}px,0)`};
+addEventListener('scroll',()=>requestAnimationFrame(par),{passive:true});par();
+const bar=()=>nav.classList.toggle('solid',document.querySelector('.copy').getBoundingClientRect().top<64);
 addEventListener('scroll',bar,{passive:true});addEventListener('resize',bar);bar();
-if(calm)iv.pause();
 
 // Discord username copy
 const cb=document.getElementById('copydc'),sub=document.getElementById('dcsub');
